@@ -28,6 +28,8 @@ if ($LASTEXITCODE -ne 0) {
 $apkSource = Join-Path $repoRoot "app\build\outputs\apk\debug\app-debug.apk"
 Copy-Item $apkSource (Join-Path $deliverables "8097922_0922_Дневник.apk") -Force
 
+& (Join-Path $PSScriptRoot "create-report-pdfs.ps1")
+
 $codeZip = Join-Path $deliverables "8097922_0922_Дневник_Code.zip"
 if (Test-Path $codeZip) {
     Remove-Item $codeZip -Force
@@ -62,4 +64,4 @@ Write-Output "APK and source archive created in $deliverables."
 if (-not (Test-Path $screenshots)) {
     Write-Output "Screenshots archive skipped: capture screenshots on a running device or emulator into $screenshots first."
 }
-Write-Output "Architecture and testing PDFs are intentionally not generated until the assignment PDF rules are available."
+Write-Output "Architecture and testing PDFs use a standard A4 layout; the assignment PDF with exact report rules was not available."

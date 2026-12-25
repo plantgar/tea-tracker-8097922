@@ -17,7 +17,9 @@ Gradle Wrapper JAR и скрипты включены в репозиторий;
 
 - `gradlew.bat :app:assembleDebug` — успешно; APK проверен `apksigner`, пакет `com.plantgar.teatracker`, `minSdk 26`, `targetSdk 35`.
 - `gradlew.bat :app:testDebugUnitTest` — успешно.
-- `gradlew.bat :app:connectedDebugAndroidTest` — сборка instrumented APK прошла, но тесты не стартовали: устройство M2003J15SC отклонило установку с `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user` (0 тестов). Настроенного Android Virtual Device нет. Тест Room insert/delete оставлен в `app/src/androidTest`.
-- Архив снимков не сформирован, поскольку приложение нельзя было установить на доступное устройство. PDF задания с правилами отчётов отсутствует в attachment workspace; архитектурный и тестовый PDF не генерировались, чтобы не предполагать неизвестный формат.
+- `gradlew.bat :app:connectedDebugAndroidTest` — успешно на временном AVD `TeaTrackerAPI37` (Android 37.2, Google APIs, x86_64): `OK (1 test)`. Room instrumented-тест проверяет insert, чтение и delete.
+- UI smoke-test выполнен на том же эмуляторе; в `screenshots/` сохранены реальные снимки списка, редактора и статистики, включённые в Screenshots.zip.
+- Предыдущая попытка установки на физическое устройство M2003J15SC завершилась `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`; установку на физическом устройстве не обходили. Временный эмулятор позволил выполнить тесты и снять экраны.
+- PDF задания с правилами отчётов отсутствует в attachment workspace; Architecture.pdf и Testing.pdf подготовлены в стандартном A4-формате и содержат прямое примечание, что неизвестные правила задания проверить невозможно.
 
-`scripts/build-deliverables.ps1` проверяет SDK, собирает APK и запускает unit-тесты, после чего создаёт APK и архив исходного кода в `deliverables/`. Для снимков добавьте файлы в каталог `screenshots/` и запустите скрипт повторно после разрешённой установки приложения.
+`scripts/build-deliverables.ps1` проверяет SDK, собирает APK, запускает unit-тесты, генерирует два PDF через локальный Microsoft Edge и создаёт APK, архив исходного кода и архив снимков из `screenshots/` в `deliverables/`.
